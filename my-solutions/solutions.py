@@ -14,3 +14,10 @@ def positive_negative(n):
         return "negative"
     else:
         return "Zero"
+
+
+# 4. Leap year
+def leap_year(n):
+    if n<0:
+        return "not a leap year"
+    return (n%400 == 0) or (n%4 == 0 and n%100 != 0)
