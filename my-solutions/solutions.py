@@ -111,3 +111,20 @@ def reverse_no(n):
         rev = rev*10 + n%10
         n= n//10
     return rev * sign
+
+
+# 1005. Palindrome number
+def reverse_no(n):
+    sign = -1 if n<0 else 1
+    rev = 0
+    while n>0:
+        rev = rev*10 + n%10
+        n= n//10
+    return rev * sign
+
+def palindrome(n):
+    if n == reverse_no(n):
+        return True
+    else:
+        return False
+
