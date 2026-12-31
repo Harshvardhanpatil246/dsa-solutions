@@ -100,3 +100,14 @@ def days_of_month(month, year):
         return 30
     else:
         return 31
+
+
+# 1004. Reverse a number
+# Note: works for positive numbers. For negative numbers add n = abs(n) after the sign line.
+def reverse_no(n):
+    sign = -1 if n<0 else 1
+    rev = 0
+    while n>0:
+        rev = rev*10 + n%10
+        n= n//10
+    return rev * sign
