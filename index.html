@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Solutions in Python</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;display:flex;line-height:1.5}
+nav{width:300px;height:100vh;overflow:auto;border-right:1px solid #ccc;padding:12px;box-sizing:border-box;position:sticky;top:0;flex:none}
+nav a{display:block;text-decoration:none;padding:2px 0 2px 12px}
+nav a.on{font-weight:bold}
+main{padding:24px;flex:1;min-width:0;max-width:800px}
+pre{background:#f4f4f4;padding:14px;overflow:auto}
+button{padding:8px 18px;margin-right:8px}
+@media(max-width:700px){body{display:block}nav{width:auto;height:40vh;border-right:0;border-bottom:1px solid #ccc}}
+</style>
+</head>
+<body>
+<nav id="nav">Loading...</nav>
+<main>
+<small id="where"></small>
+<h2 id="title"></h2>
+<p id="note"></p>
+<pre><code id="code"></code></pre>
+<button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button>
+</main>
+<script src="content.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # DSA Solutions in Python
 
+**[Open the interactive page](https://harshvardhanpatil246.github.io/dsa-solutions/)** (question, short explanation, solution, Next button)
+
 Try each question yourself first, then open the solution.
 
 | Module | Topic | Lessons | Questions |
