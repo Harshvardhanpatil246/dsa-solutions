@@ -35,3 +35,12 @@ def sum_1to_n(n):
     for i in range(1, n+1):
         total_sum = total_sum+i
     return total_sum
+
+
+# 7. Sum of numbers from m to n divisible by both 3 and 5
+def sum_div_3_and_5(m, n):
+    total = 0
+    for i in range(m, n+1):
+        if (i%3 ==0) and (i%5==0):
+            total = total + i
+    return total
