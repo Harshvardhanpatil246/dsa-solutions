@@ -1,4 +1,4 @@
-"""Module 1: Numbers - Lesson 8: Story questions
+"""Module 1: Numbers - Lesson 7: Story questions
 Run this file: no error means every check passed.
 """
 

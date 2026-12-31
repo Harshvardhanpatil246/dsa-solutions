@@ -1,19 +1,23 @@
 # DSA Solutions in Python
 
-**[Open the interactive page](https://harshvardhanpatil246.github.io/dsa-solutions/)** (question, short explanation, solution, Next button)
+**[Open the interactive page](https://harshvardhanpatil246.github.io/dsa-solutions/)**
 
 Try each question yourself first, then open the solution.
 
-| Module | Topic | Lessons | Questions |
-|---|---|---|---|
-| 1 | [Numbers](#module-1-numbers) | 8 | 69 |
-| 2 | [Arrays](#module-2-arrays) | - | Coming soon |
-| 3 | [Strings](#module-3-strings) | 3 | 29 |
-| 4 | [Hashing](#module-4-hashing) | 1 | 6 |
+| Module | Lessons | Questions |
+|---|---|---|
+| [Module 1: Numbers](#module-1-numbers) | 7 | 65 |
+| [Module 2: Arrays](#module-2-arrays) | 3 | 30 |
+| [Module 3: Strings](#module-3-strings) | 3 | 29 |
+| [Module 4: Hashing](#module-4-hashing) | 2 | 18 |
+| [Module 5: Sorting and Searching](#module-5-sorting-and-searching) | 2 | 10 |
+| [Module 6: Matrix](#module-6-matrix) | 1 | 8 |
+| [Module 7: Recursion](#module-7-recursion) | 1 | 8 |
+| [Module 8: Pattern Printing](#module-8-pattern-printing) | 3 | 24 |
 
 ## Module 1: Numbers
 
-| Lesson | Name | Questions (click to open the solution) |
+| Lesson | Name | Questions |
 |---|---|---|
 | 1 | [Conditions and formulas](01-numbers/01-conditions-and-formulas.py) | [1. Even or odd](01-numbers/01-conditions-and-formulas.py#L9)<br>[2. Positive, negative or zero](01-numbers/01-conditions-and-formulas.py#L14)<br>[3. Largest of three numbers](01-numbers/01-conditions-and-formulas.py#L23)<br>[4. Leap year](01-numbers/01-conditions-and-formulas.py#L33)<br>[5. Swap two numbers without a third variable](01-numbers/01-conditions-and-formulas.py#L38)<br>[6. Sum of 1 to N](01-numbers/01-conditions-and-formulas.py#L46)<br>[7. Sum of numbers from m to n divisible by both 3 and 5](01-numbers/01-conditions-and-formulas.py#L54)<br>[8. AP: Nth term and sum. GP: sum](01-numbers/01-conditions-and-formulas.py#L63)<br>[9. Print 1 to 100 without a for loop](01-numbers/01-conditions-and-formulas.py#L76)<br>[10. Multiplication table in a list](01-numbers/01-conditions-and-formulas.py#L85)<br>[11. Simple calculator](01-numbers/01-conditions-and-formulas.py#L90)<br>[12. Roots of a quadratic equation](01-numbers/01-conditions-and-formulas.py#L103)<br>[13. Days in a given month](01-numbers/01-conditions-and-formulas.py#L112) |
 | 2 | [Working with digits](01-numbers/02-working-with-digits.py) | [14. Count the digits](01-numbers/02-working-with-digits.py#L9)<br>[15. Sum of digits](01-numbers/02-working-with-digits.py#L21)<br>[16. Reverse a number (keep the sign)](01-numbers/02-working-with-digits.py#L30)<br>[17. Palindrome number](01-numbers/02-working-with-digits.py#L39)<br>[18. Add the digits until one digit is left.](01-numbers/02-working-with-digits.py#L44)<br>[19. Product of digits](01-numbers/02-working-with-digits.py#L55)<br>[20. Sum of odd digits minus sum of even digits](01-numbers/02-working-with-digits.py#L63)<br>[21. Count how often one digit appears](01-numbers/02-working-with-digits.py#L75)<br>[22. Largest and smallest digit](01-numbers/02-working-with-digits.py#L84)<br>[23. Replace every 0 with 1](01-numbers/02-working-with-digits.py#L94) |
@@ -21,31 +25,54 @@ Try each question yourself first, then open the solution.
 | 4 | [Primes and factors](01-numbers/04-primes-and-factors.py) | [32. Prime number](01-numbers/04-primes-and-factors.py#L9)<br>[33. Primes in a range](01-numbers/04-primes-and-factors.py#L21)<br>[34. All factors, and their sum](01-numbers/04-primes-and-factors.py#L26)<br>[35. Prime factors](01-numbers/04-primes-and-factors.py#L31)<br>[36. HCF (GCD)](01-numbers/04-primes-and-factors.py#L42)<br>[37. LCM of two, then three numbers](01-numbers/04-primes-and-factors.py#L49)<br>[38. Can a number be written as the sum of two primes?](01-numbers/04-primes-and-factors.py#L54)<br>[39. Add two fractions](01-numbers/04-primes-and-factors.py#L62)<br>[40. How many numbers from 1 to N have exactly X divisors](01-numbers/04-primes-and-factors.py#L70) |
 | 5 | [Series and counting](01-numbers/05-series-and-counting.py) | [41. Fibonacci: first N terms, and the Nth term by recursion](01-numbers/05-series-and-counting.py#L17)<br>[42. Factorial: loop (factorial, question 26) and recursion](01-numbers/05-series-and-counting.py#L29)<br>[43. Power without ** or pow()](01-numbers/05-series-and-counting.py#L34)<br>[44. Ways to seat N people in R seats (nPr)](01-numbers/05-series-and-counting.py#L42)<br>[45. Handshakes among N people](01-numbers/05-series-and-counting.py#L47)<br>[46. Seat N people round a table, two of them always together](01-numbers/05-series-and-counting.py#L52)<br>[47. Nth row of Pascal's triangle](01-numbers/05-series-and-counting.py#L57)<br>[48. Mixed series 1, 1, 2, 3, 4, 9, 8, 27, ... : Nth term](01-numbers/05-series-and-counting.py#L65) |
 | 6 | [Number systems and bits](01-numbers/06-number-systems-and-bits.py) | [49, 51. Decimal to binary, octal, hexadecimal](01-numbers/06-number-systems-and-bits.py#L10)<br>[50, 52. Binary, octal, hexadecimal to decimal](01-numbers/06-number-systems-and-bits.py#L22)<br>[53. Binary to octal, and octal to binary (go through decimal)](01-numbers/06-number-systems-and-bits.py#L31)<br>[54. Toggle every bit](01-numbers/06-number-systems-and-bits.py#L35)<br>[55. Count the 1s in binary](01-numbers/06-number-systems-and-bits.py#L41)<br>[56. Number to words (0 to 9999)](01-numbers/06-number-systems-and-bits.py#L50)<br>[57. Roman numeral to number](01-numbers/06-number-systems-and-bits.py#L68) |
-| 7 | [Patterns](01-numbers/07-patterns.py) | [58. Star triangle](01-numbers/07-patterns.py#L9)<br>[59. Star pyramid](01-numbers/07-patterns.py#L14)<br>[60. Number triangle](01-numbers/07-patterns.py#L19)<br>[61. Trapezium: here, rows of 3, 5 and 7 stars, centred](01-numbers/07-patterns.py#L24) |
-| 8 | [Story questions](01-numbers/08-story-questions.py) | [95. Sundays in the first n days of a month that starts on a given weekday](01-numbers/08-story-questions.py#L23)<br>[96. Odd-even traffic fine](01-numbers/08-story-questions.py#L30)<br>[97. Price slabs. Example: 5% off from 1000, 10% off from 5000, 15% off from 10000](01-numbers/08-story-questions.py#L35)<br>[98. Two-wheelers and four-wheelers from total vehicles V and wheels W](01-numbers/08-story-questions.py#L48)<br>[101. Count numbers from n1 to n2 with no repeated digit](01-numbers/08-story-questions.py#L56)<br>[102. Weekday from a date, without the datetime module](01-numbers/08-story-questions.py#L61)<br>[103. Count borrows when subtracting b from a (a >= b)](01-numbers/08-story-questions.py#L74)<br>[104. Numbers from 0 to N whose neighbouring digits differ by exactly 1](01-numbers/08-story-questions.py#L88) |
-
-[Back to top](#dsa-solutions-in-python)
+| 7 | [Story questions](01-numbers/07-story-questions.py) | [95. Sundays in the first n days of a month that starts on a given weekday](01-numbers/07-story-questions.py#L23)<br>[96. Odd-even traffic fine](01-numbers/07-story-questions.py#L30)<br>[97. Price slabs. Example: 5% off from 1000, 10% off from 5000, 15% off from 10000](01-numbers/07-story-questions.py#L35)<br>[98. Two-wheelers and four-wheelers from total vehicles V and wheels W](01-numbers/07-story-questions.py#L48)<br>[101. Count numbers from n1 to n2 with no repeated digit](01-numbers/07-story-questions.py#L56)<br>[102. Weekday from a date, without the datetime module](01-numbers/07-story-questions.py#L61)<br>[103. Count borrows when subtracting b from a (a >= b)](01-numbers/07-story-questions.py#L74)<br>[104. Numbers from 0 to N whose neighbouring digits differ by exactly 1](01-numbers/07-story-questions.py#L88) |
 
 ## Module 2: Arrays
 
-Coming soon.
-
-[Back to top](#dsa-solutions-in-python)
+| Lesson | Name | Questions |
+|---|---|---|
+| 1 | [Basic operations](02-arrays/01-basic-operations.py) | [105. Find the largest element](02-arrays/01-basic-operations.py#L9)<br>[106. Find the smallest element](02-arrays/01-basic-operations.py#L18)<br>[107. Find the second-largest element](02-arrays/01-basic-operations.py#L27)<br>[108. Reverse an array](02-arrays/01-basic-operations.py#L38)<br>[109. Check whether an array is sorted](02-arrays/01-basic-operations.py#L47)<br>[110. Remove duplicates from a sorted array](02-arrays/01-basic-operations.py#L55)<br>[111. Move all zeros to the end](02-arrays/01-basic-operations.py#L67)<br>[112. Left rotate an array by one position](02-arrays/01-basic-operations.py#L77)<br>[113. Rotate an array by K positions (to the right)](02-arrays/01-basic-operations.py#L87)<br>[114. Find the missing number in an array](02-arrays/01-basic-operations.py#L95) |
+| 2 | [Problem-solving patterns](02-arrays/02-problem-solving-patterns.py) | [115. Two Sum](02-arrays/02-problem-solving-patterns.py#L9)<br>[116. Best Time to Buy and Sell Stock](02-arrays/02-problem-solving-patterns.py#L19)<br>[117. Maximum Subarray Sum (Kadane's Algorithm)](02-arrays/02-problem-solving-patterns.py#L28)<br>[118. Majority Element](02-arrays/02-problem-solving-patterns.py#L37)<br>[119. Find the element that appears once](02-arrays/02-problem-solving-patterns.py#L47)<br>[120. Union of two sorted arrays](02-arrays/02-problem-solving-patterns.py#L55)<br>[121. Intersection of two arrays](02-arrays/02-problem-solving-patterns.py#L60)<br>[122. Rearrange array elements by sign](02-arrays/02-problem-solving-patterns.py#L65)<br>[123. Sort array of 0s, 1s, 2s (Dutch National Flag)](02-arrays/02-problem-solving-patterns.py#L75)<br>[124. Longest subarray with sum K](02-arrays/02-problem-solving-patterns.py#L90)<br>[125. Maximum consecutive ones](02-arrays/02-problem-solving-patterns.py#L101)<br>[126. Find the duplicate number](02-arrays/02-problem-solving-patterns.py#L110)<br>[127. Merge two sorted arrays](02-arrays/02-problem-solving-patterns.py#L120) |
+| 3 | [Advanced](02-arrays/03-advanced.py) | [128. Product of Array Except Self](02-arrays/03-advanced.py#L9)<br>[129. Leaders in an array](02-arrays/03-advanced.py#L22)<br>[130. Trapping Rain Water](02-arrays/03-advanced.py#L32)<br>[131. Container With Most Water](02-arrays/03-advanced.py#L47)<br>[132. 3Sum](02-arrays/03-advanced.py#L59)<br>[133. Subarray Sum Equals K](02-arrays/03-advanced.py#L80)<br>[134. Merge Overlapping Intervals](02-arrays/03-advanced.py#L90) |
 
 ## Module 3: Strings
 
-| Lesson | Name | Questions (click to open the solution) |
+| Lesson | Name | Questions |
 |---|---|---|
 | 1 | [Reverse, count and compare](03-strings/01-reverse-count-and-compare.py) | [62. Reverse a string without slicing or reversed()](03-strings/01-reverse-count-and-compare.py#L9)<br>[63. Palindrome string (ignore spaces, punctuation and case)](03-strings/01-reverse-count-and-compare.py#L17)<br>[64. Count vowels, consonants, digits and spaces](03-strings/01-reverse-count-and-compare.py#L23)<br>[65. Count words, even with extra spaces](03-strings/01-reverse-count-and-compare.py#L38)<br>[66. Count how often one word appears](03-strings/01-reverse-count-and-compare.py#L43)<br>[71. Remove duplicate characters](03-strings/01-reverse-count-and-compare.py#L52)<br>[72. Remove duplicate words](03-strings/01-reverse-count-and-compare.py#L61)<br>[74. Longest word](03-strings/01-reverse-count-and-compare.py#L70)<br>[75. Reverse the word order, and reverse each word](03-strings/01-reverse-count-and-compare.py#L79) |
 | 2 | [Change and search](03-strings/02-change-and-search.py) | [76. Toggle case using character codes](03-strings/02-change-and-search.py#L9)<br>[77. Capitalise the first and last letter of each word](03-strings/02-change-and-search.py#L22)<br>[78. Remove vowels](03-strings/02-change-and-search.py#L33)<br>[79. Remove spaces; keep letters only](03-strings/02-change-and-search.py#L38)<br>[80. Digits in a string: print and count them, and add the whole numbers](03-strings/02-change-and-search.py#L45)<br>[81. ASCII value; next letter](03-strings/02-change-and-search.py#L60)<br>[82. Length without len()](03-strings/02-change-and-search.py#L68)<br>[83. Sort the characters](03-strings/02-change-and-search.py#L76)<br>[84. Find a substring and its position](03-strings/02-change-and-search.py#L86)<br>[85. Replace one word with another](03-strings/02-change-and-search.py#L94)<br>[86. Remove from the first string the characters found in the second](03-strings/02-change-and-search.py#L99)<br>[87. Compress a string](03-strings/02-change-and-search.py#L104)<br>[88. Move every # to the front](03-strings/02-change-and-search.py#L117)<br>[89. Is one string a rotation of another?](03-strings/02-change-and-search.py#L128)<br>[90. Caesar cipher (letters and digits both shift)](03-strings/02-change-and-search.py#L133)<br>[91. Longest common prefix](03-strings/02-change-and-search.py#L148)<br>[93. Merge two strings alternately](03-strings/02-change-and-search.py#L157)<br>[94. All permutations of a string](03-strings/02-change-and-search.py#L165) |
 | 3 | [Story questions](03-strings/03-story-questions.py) | [99. Cut a string into pieces of length L; most 'a's in one piece](03-strings/03-story-questions.py#L9)<br>[100. Difference between the number of * and #](03-strings/03-story-questions.py#L17) |
 
-[Back to top](#dsa-solutions-in-python)
-
 ## Module 4: Hashing
 
-| Lesson | Name | Questions (click to open the solution) |
+| Lesson | Name | Questions |
 |---|---|---|
 | 1 | [Counting with a dictionary](04-hashing/01-counting-with-a-dictionary.py) | [67. Count each character](04-hashing/01-counting-with-a-dictionary.py#L9)<br>[68. Count each word](04-hashing/01-counting-with-a-dictionary.py#L17)<br>[69. Most frequent character](04-hashing/01-counting-with-a-dictionary.py#L25)<br>[70. First character that does not repeat](04-hashing/01-counting-with-a-dictionary.py#L35)<br>[73. Anagram](04-hashing/01-counting-with-a-dictionary.py#L44)<br>[92. Can the letters be rearranged into a palindrome?](04-hashing/01-counting-with-a-dictionary.py#L49) |
+| 2 | [Dictionary problems](04-hashing/02-dictionary-problems.py) | [155. Frequency of each array element](04-hashing/02-dictionary-problems.py#L9)<br>[156. Find all duplicates](04-hashing/02-dictionary-problems.py#L17)<br>[157. Count pairs with a given sum](04-hashing/02-dictionary-problems.py#L27)<br>[158. Group anagrams](04-hashing/02-dictionary-problems.py#L36)<br>[159. Sort elements by frequency](04-hashing/02-dictionary-problems.py#L44)<br>[160. Merge two dictionaries, adding values of common keys](04-hashing/02-dictionary-problems.py#L52)<br>[161. Key with the highest value](04-hashing/02-dictionary-problems.py#L60)<br>[162. Invert a dictionary](04-hashing/02-dictionary-problems.py#L65)<br>[163. Sort a dictionary by value](04-hashing/02-dictionary-problems.py#L73)<br>[164. Longest consecutive sequence](04-hashing/02-dictionary-problems.py#L78)<br>[165. Check whether two strings are isomorphic](04-hashing/02-dictionary-problems.py#L90)<br>[166. Is one array a subset of another?](04-hashing/02-dictionary-problems.py#L98) |
 
-[Back to top](#dsa-solutions-in-python)
+## Module 5: Sorting and Searching
+
+| Lesson | Name | Questions |
+|---|---|---|
+| 1 | [Searching](05-sorting-and-searching/01-searching.py) | [167. Linear search](05-sorting-and-searching/01-searching.py#L9)<br>[168. Binary search](05-sorting-and-searching/01-searching.py#L17)<br>[169. First and last position of a value](05-sorting-and-searching/01-searching.py#L31)<br>[170. Search in a rotated sorted array](05-sorting-and-searching/01-searching.py#L48) |
+| 2 | [Sorting](05-sorting-and-searching/02-sorting.py) | [171. Bubble sort](05-sorting-and-searching/02-sorting.py#L9)<br>[172. Selection sort](05-sorting-and-searching/02-sorting.py#L22)<br>[173. Insertion sort](05-sorting-and-searching/02-sorting.py#L33)<br>[174. Merge sort](05-sorting-and-searching/02-sorting.py#L44)<br>[175. Quick sort](05-sorting-and-searching/02-sorting.py#L56)<br>[176. Kth largest element](05-sorting-and-searching/02-sorting.py#L67) |
+
+## Module 6: Matrix
+
+| Lesson | Name | Questions |
+|---|---|---|
+| 1 | [Matrix basics](06-matrix/01-matrix-basics.py) | [177. Sum of each row and column](06-matrix/01-matrix-basics.py#L9)<br>[178. Transpose a matrix](06-matrix/01-matrix-basics.py#L14)<br>[179. Rotate a square matrix by 90 degrees clockwise](06-matrix/01-matrix-basics.py#L19)<br>[180. Add two matrices](06-matrix/01-matrix-basics.py#L24)<br>[181. Multiply two matrices](06-matrix/01-matrix-basics.py#L29)<br>[182. Diagonal sum](06-matrix/01-matrix-basics.py#L34)<br>[183. Spiral order](06-matrix/01-matrix-basics.py#L41)<br>[184. Search in a sorted matrix](06-matrix/01-matrix-basics.py#L50) |
+
+## Module 7: Recursion
+
+| Lesson | Name | Questions |
+|---|---|---|
+| 1 | [Recursion basics](07-recursion/01-recursion-basics.py) | [185. Print numbers from 1 to N](07-recursion/01-recursion-basics.py#L9)<br>[186. Sum of an array](07-recursion/01-recursion-basics.py#L14)<br>[187. Reverse a string](07-recursion/01-recursion-basics.py#L19)<br>[188. Fast power](07-recursion/01-recursion-basics.py#L24)<br>[189. All subsets](07-recursion/01-recursion-basics.py#L32)<br>[190. Tower of Hanoi](07-recursion/01-recursion-basics.py#L40)<br>[191. Balanced brackets of N pairs](07-recursion/01-recursion-basics.py#L47)<br>[192. Ways to climb N stairs (1 or 2 steps)](07-recursion/01-recursion-basics.py#L59) |
+
+## Module 8: Pattern Printing
+
+| Lesson | Name | Questions |
+|---|---|---|
+| 1 | [Basic patterns](08-patterns/01-basic-patterns.py) | [58. Star triangle](08-patterns/01-basic-patterns.py#L9)<br>[59. Star pyramid](08-patterns/01-basic-patterns.py#L14)<br>[60. Number triangle](08-patterns/01-basic-patterns.py#L19)<br>[61. Trapezium: here, rows of 3, 5 and 7 stars, centred](08-patterns/01-basic-patterns.py#L24) |
+| 2 | [Star patterns](08-patterns/02-star-patterns.py) | [135. Inverted star triangle](08-patterns/02-star-patterns.py#L9)<br>[136. Right-aligned triangle](08-patterns/02-star-patterns.py#L14)<br>[137. Inverted pyramid](08-patterns/02-star-patterns.py#L19)<br>[138. Diamond](08-patterns/02-star-patterns.py#L26)<br>[139. Hollow square](08-patterns/02-star-patterns.py#L36)<br>[140. Hollow pyramid](08-patterns/02-star-patterns.py#L44)<br>[141. Butterfly](08-patterns/02-star-patterns.py#L57)<br>[142. Hourglass](08-patterns/02-star-patterns.py#L67)<br>[143. Rhombus](08-patterns/02-star-patterns.py#L77)<br>[144. X pattern](08-patterns/02-star-patterns.py#L82) |
+| 3 | [Number and letter patterns](08-patterns/03-number-and-letter-patterns.py) | [145. Floyd's triangle](08-patterns/03-number-and-letter-patterns.py#L9)<br>[146. Repeated number triangle](08-patterns/03-number-and-letter-patterns.py#L18)<br>[147. Inverted number triangle](08-patterns/03-number-and-letter-patterns.py#L23)<br>[148. Palindrome number pyramid](08-patterns/03-number-and-letter-patterns.py#L28)<br>[149. Binary (0-1) triangle](08-patterns/03-number-and-letter-patterns.py#L39)<br>[150. Pascal's triangle pattern](08-patterns/03-number-and-letter-patterns.py#L44)<br>[151. Alphabet triangle](08-patterns/03-number-and-letter-patterns.py#L56)<br>[152. Repeated letter triangle](08-patterns/03-number-and-letter-patterns.py#L61)<br>[153. Alphabet pyramid](08-patterns/03-number-and-letter-patterns.py#L66)<br>[154. Concentric number square](08-patterns/03-number-and-letter-patterns.py#L77) |

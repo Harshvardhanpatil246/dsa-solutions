@@ -1,4 +1,4 @@
-"""Module 1: Numbers - Lesson 7: Patterns
+"""Module 8: Pattern Printing - Lesson 1: Basic patterns
 Run this file: no error means every check passed.
 """
 
