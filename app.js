@@ -97,7 +97,11 @@ function show() {
   $("other").href = (q.test ? "#q" : "#s") + q.no;
   $("other").textContent = q.test ? "See the solution only" : "Practise with input";
   $("title").textContent = q.label + ". " + q.title;
-  $("note").textContent = NOTES[q.no] || "";
+  $("note").textContent = "Idea: " + (NOTES[q.no] || "");
+  $("ask").textContent = HINTS[q.no] || "";
+  const s = SEBI[q.no];
+  $("ex").hidden = !s;
+  $("ex").textContent = s ? "Example input:\n" + s[0] + "\nOutput:\n" + s[1] : "";
   $("code").innerHTML = color(q.code);
   $("done").checked = done.has(q.no);
   $("copy").textContent = "Copy";

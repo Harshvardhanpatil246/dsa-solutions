@@ -1,7 +1,7 @@
 // Rebuilds README.md from content.js and the lesson files, and runs every lesson.
 const fs = require("fs"), { execFileSync } = require("child_process");
 const parse = require("./parse.js");
-const [MODULES, NOTES] = new Function(fs.readFileSync("content.js", "utf8") + ";return [MODULES, NOTES]")();
+const [MODULES, NOTES, HINTS] = new Function(fs.readFileSync("content.js", "utf8") + fs.readFileSync("hints.js", "utf8") + ";return [MODULES, NOTES, HINTS]")();
 const slug = s => s.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /g, "-");
 const out = ["# DSA Solutions in Python", "", "**[Open the interactive page](https://harshvardhanpatil246.github.io/dsa-solutions/)**",
   "", "Try each question yourself first, then open the solution.", "",
@@ -14,7 +14,7 @@ for (const [name, lessons] of MODULES) {
     execFileSync("python", ["-I", file]);
     const lines = fs.readFileSync(file, "utf8").split("\n");
     const links = parse(lines.join("\n")).map(q => {
-      if (seen.has(q.no) || !NOTES[q.no]) throw new Error("bad number or missing note: " + q.no);
+      if (seen.has(q.no) || !NOTES[q.no] || !HINTS[q.no]) throw new Error("bad number or missing note: " + q.no);
       seen.add(q.no);
       total += q.label.split(",").length;
       const line = lines.findIndex(l => l.startsWith(`# ${q.no}.`) || l.startsWith(`# ${q.no} and`)) + 1;
