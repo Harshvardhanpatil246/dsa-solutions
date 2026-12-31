@@ -4,7 +4,8 @@ const parse = require("./parse.js");
 const [MODULES, NOTES] = new Function(fs.readFileSync("content.js", "utf8") + ";return [MODULES, NOTES]")();
 const slug = s => s.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /g, "-");
 const out = ["# DSA Solutions in Python", "", "**[Open the interactive page](https://harshvardhanpatil246.github.io/dsa-solutions/)**",
-  "", "Try each question yourself first, then open the solution.", "", "| Module | Lessons | Questions |", "|---|---|---|"];
+  "", "Try each question yourself first, then open the solution.", "",
+  "The page also has a **Coding test practice** section: the same questions as programs that read input.", "", "| Module | Lessons | Questions |", "|---|---|---|"];
 const detail = [], seen = new Set();
 for (const [name, lessons] of MODULES) {
   let total = 0;

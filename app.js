@@ -36,12 +36,37 @@ async function load() {
       }
     }
   }
+  practice();
   show();
 }
 
+// Separate section: the same questions as programs that read input.
+function practice() {
+  $("nav").insertAdjacentHTML("beforeend", "<h3>Coding test practice (with input)</h3>");
+  const boxes = new Map();
+  for (const q of list.filter(q => SEBI[q.no])) {
+    const [module, lesson] = q.where.split(" / ");
+    if (!boxes.has(module)) {
+      const box = document.createElement("details");
+      box.innerHTML = `<summary>${module.replace(/^Module \d+: /, "")}</summary>`;
+      $("nav").append(box);
+      boxes.set(module, box);
+    }
+    const [input, output, code] = SEBI[q.no];
+    const a = document.createElement("a");
+    a.href = "#s" + q.no;
+    a.textContent = q.a.textContent;
+    boxes.get(module).append(a);
+    list.push({ ...q, a, box: boxes.get(module), code, input, output, test: true, where: "Coding test practice / " + lesson });
+  }
+}
+
+const hash = q => (q.test ? "s" : "q") + q.no;
+
 function progress() {
   const count = items => items.filter(q => done.has(q.no)).length;
-  $("progress").textContent = `${count(list)} / ${list.length} done`;
+  const main = list.filter(q => !q.test);
+  $("progress").textContent = `${count(main)} / ${main.length} done`;
   list.forEach(q => q.a.classList.toggle("ok", done.has(q.no)));
   $("cards").innerHTML = modules.map(({ name, items }) => items.length
     ? `<a class="card" href="#q${(items.find(q => !done.has(q.no)) || items[0]).no}"><h2>${name}</h2><p>${count(items)} of ${items.length} done</p><progress value="${count(items)}" max="${items.length}"></progress></a>`
@@ -49,7 +74,7 @@ function progress() {
 }
 
 function show() {
-  at = list.findIndex(q => "#q" + q.no === location.hash);
+  at = list.findIndex(q => "#" + hash(q) === location.hash);
   const q = list[at];
   $("home").hidden = !!q;
   $("page").hidden = !q;
@@ -58,7 +83,13 @@ function show() {
   progress();
   scrollTo(0, 0);
   if (!q) return;
-  $("where").textContent = `${q.where} (${at + 1} of ${list.length})`;
+  const same = list.filter(x => x.test === q.test);
+  $("where").textContent = `${q.where} (${same.indexOf(q) + 1} of ${same.length})`;
+  $("io").hidden = !q.test;
+  $("in").textContent = q.input || "";
+  $("out").textContent = q.output || "";
+  $("other").href = (q.test ? "#q" : "#s") + q.no;
+  $("other").textContent = q.test ? "See the solution only" : "Practise with input";
   $("title").textContent = q.label + ". " + q.title;
   $("note").textContent = NOTES[q.no] || "";
   $("code").innerHTML = color(q.code);
@@ -70,7 +101,7 @@ function show() {
   q.a.scrollIntoView({ block: "nearest" });
 }
 
-const go = step => { if (list[at + step]) location.hash = "q" + list[at + step].no; };
+const go = step => { if (list[at + step]) location.hash = hash(list[at + step]); };
 $("prev").onclick = () => go(-1);
 $("next").onclick = () => go(1);
 $("menu").onclick = () => document.body.classList.toggle("open");

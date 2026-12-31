@@ -31,4 +31,6 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:12px;paddi
 .c{color:var(--c)}.s{color:var(--s)}.k{color:var(--k);font-weight:600}.n{color:var(--n)}
 .pager{display:flex;justify-content:space-between;margin-top:20px}
 #menu{display:none}
+#io pre{padding:10px 18px;margin:4px 0 14px}
+#switch a{color:var(--accent)}
 @media(max-width:800px){#menu{display:block}aside{display:none;width:100%;z-index:1}.open aside{display:block}main{margin:0}}

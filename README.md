@@ -4,6 +4,8 @@
 
 Try each question yourself first, then open the solution.
 
+The page also has a **Coding test practice** section: the same questions as programs that read input.
+
 | Module | Lessons | Questions |
 |---|---|---|
 | [Module 1: Numbers](#module-1-numbers) | 7 | 65 |
