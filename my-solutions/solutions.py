@@ -87,3 +87,16 @@ def largest(a,b,c):
     if b >= a and b >= c:
         return b
     return c
+
+
+# 13. Days in a given month
+def leap_year(n):
+    return (n%400 == 0) or (n%4==0 and n%100!=0)
+
+def days_of_month(month, year):
+    if month == 2:
+        return 29 if (leap_year(year)) else 28
+    if month in (4, 6, 9, 11):
+        return 30
+    else:
+        return 31
