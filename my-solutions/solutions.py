@@ -63,3 +63,17 @@ def table(n):
         mul = i * n
         table.append(mul)
     return table
+
+
+# 11. Simple calculator
+def calculator(a, op, b):
+    if op == "+":
+        return a+b
+    if op =="*":
+        return a*b
+    if op=="-":
+        return a-b
+    if op=="/":
+        return a/b if b!=0 else "cannot divide by zero"
+    else:
+        return "invalid operator"
