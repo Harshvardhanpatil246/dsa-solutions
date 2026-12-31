@@ -77,3 +77,13 @@ def calculator(a, op, b):
         return a/b if b!=0 else "cannot divide by zero"
     else:
         return "invalid operator"
+
+
+# 3. Largest of three numbers
+# (fixed: >= so equal numbers work)
+def largest(a,b,c):
+    if a >= b and a >= c:
+        return a
+    if b >= a and b >= c:
+        return b
+    return c
