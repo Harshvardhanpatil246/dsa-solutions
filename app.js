@@ -1,17 +1,28 @@
 const $ = id => document.getElementById(id);
-const list = [];
-let at = 0;
+const list = [], modules = [];
+let at = -1;
+
+const store = (key, value) => {
+  try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) {}
+};
+const done = new Set(JSON.parse(store("done") || "[]"));
+document.documentElement.classList.toggle("dark", (store("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark");
+
+function color(code) {
+  const safe = code.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const re = /(#.*)|("""[\s\S]*?"""|f?"(?:\\.|[^"\\\n])*"|f?'(?:\\.|[^'\\\n])*')|\b(def|return|if|elif|else|for|while|in|not|and|or|is|import|global|assert|True|False|None)\b|\b(\d+(?:\.\d+)?)\b/g;
+  return safe.replace(re, (m, c, s, k) => `<span class="${c ? "c" : s ? "s" : k ? "k" : "n"}">${m}</span>`);
+}
 
 async function load() {
-  const nav = $("nav");
-  nav.textContent = "";
-  for (const [module, lessons] of MODULES) {
-    nav.insertAdjacentHTML("beforeend", "<h3>" + module + "</h3>");
-    if (!lessons.length) nav.insertAdjacentHTML("beforeend", "<p>Coming soon</p>");
+  for (const [name, lessons] of MODULES) {
+    const mod = { name, items: [] };
+    modules.push(mod);
+    $("nav").insertAdjacentHTML("beforeend", `<h3>${name}</h3>` + (lessons.length ? "" : "<small>Coming soon</small>"));
     for (const [lesson, file] of lessons) {
       const box = document.createElement("details");
-      box.innerHTML = "<summary>" + lesson + "</summary>";
-      nav.append(box);
+      box.innerHTML = `<summary>${lesson}</summary>`;
+      $("nav").append(box);
       const res = await fetch(file);
       if (!res.ok) throw new Error(file);
       for (const q of parseLesson(await res.text())) {
@@ -19,34 +30,70 @@ async function load() {
         a.href = "#q" + q.no;
         a.textContent = q.label + ". " + q.title;
         box.append(a);
-        list.push({ ...q, where: module + " / " + lesson, a, box });
+        const item = { ...q, where: name + " / " + lesson, a, box };
+        list.push(item);
+        mod.items.push(item);
       }
     }
   }
   show();
 }
 
+function progress() {
+  const count = items => items.filter(q => done.has(q.no)).length;
+  $("progress").textContent = `${count(list)} / ${list.length} done`;
+  list.forEach(q => q.a.classList.toggle("ok", done.has(q.no)));
+  $("cards").innerHTML = modules.map(({ name, items }) => items.length
+    ? `<a class="card" href="#q${(items.find(q => !done.has(q.no)) || items[0]).no}"><h2>${name}</h2><p>${count(items)} of ${items.length} done</p><progress value="${count(items)}" max="${items.length}"></progress></a>`
+    : `<div class="card"><h2>${name}</h2><p>Coming soon</p></div>`).join("");
+}
+
 function show() {
-  at = Math.max(0, list.findIndex(q => "#q" + q.no === location.hash));
+  at = list.findIndex(q => "#q" + q.no === location.hash);
   const q = list[at];
-  $("where").textContent = q.where + " (" + (at + 1) + " of " + list.length + ")";
+  $("home").hidden = !!q;
+  $("page").hidden = !q;
+  document.body.classList.remove("open");
+  list.forEach(x => x.a.classList.toggle("on", x === q));
+  progress();
+  scrollTo(0, 0);
+  if (!q) return;
+  $("where").textContent = `${q.where} (${at + 1} of ${list.length})`;
   $("title").textContent = q.label + ". " + q.title;
   $("note").textContent = NOTES[q.no] || "";
-  $("code").textContent = q.code;
-  list.forEach(x => x.a.classList.toggle("on", x === q));
-  q.box.open = true;
+  $("code").innerHTML = color(q.code);
+  $("done").checked = done.has(q.no);
+  $("copy").textContent = "Copy";
   $("prev").disabled = at === 0;
   $("next").disabled = at === list.length - 1;
-  scrollTo(0, 0);
+  q.box.open = true;
+  q.a.scrollIntoView({ block: "nearest" });
 }
 
 const go = step => { if (list[at + step]) location.hash = "q" + list[at + step].no; };
 $("prev").onclick = () => go(-1);
 $("next").onclick = () => go(1);
-addEventListener("hashchange", () => list.length && show());
+$("menu").onclick = () => document.body.classList.toggle("open");
+$("theme").onclick = () => store("theme", document.documentElement.classList.toggle("dark") ? "dark" : "light");
+$("copy").onclick = () => navigator.clipboard.writeText(list[at].code).then(() => $("copy").textContent = "Copied");
+$("done").onchange = e => {
+  done[e.target.checked ? "add" : "delete"](list[at].no);
+  store("done", JSON.stringify([...done]));
+  progress();
+};
+$("search").oninput = e => {
+  const text = e.target.value.trim().toLowerCase();
+  list.forEach(q => q.a.hidden = !q.a.textContent.toLowerCase().includes(text));
+  new Set(list.map(q => q.box)).forEach(box => {
+    const items = list.filter(q => q.box === box);
+    box.hidden = items.every(q => q.a.hidden);
+    box.open = text ? !box.hidden : items.includes(list[at]);
+  });
+};
+addEventListener("hashchange", show);
 addEventListener("keydown", e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.type === "search" || at < 0) return;
   if (e.key === "ArrowLeft") go(-1);
   if (e.key === "ArrowRight") go(1);
 });
-load().catch(e => { $("title").textContent = "Could not load: " + e.message; });
+load().catch(e => $("cards").textContent = "Could not load: " + e.message);
