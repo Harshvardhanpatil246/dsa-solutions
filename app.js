@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const list = [], modules = [];
+const list = [], modules = [], MINE = {};
 let at = -1;
 
 const store = (key, value) => {
@@ -37,6 +37,10 @@ async function load() {
     }
   }
   practice();
+  try {
+    const res = await fetch("my-solutions/solutions.py");
+    if (res.ok) (await res.text()).replace(/\r/g, "").split(/^# (?=\d+\.)/m).slice(1).forEach(b => { MINE[parseInt(b)] = b.slice(b.indexOf("\n") + 1).trim(); });
+  } catch (e) {}
   show();
 }
 
@@ -86,6 +90,8 @@ function show() {
   const same = list.filter(x => x.test === q.test);
   $("where").textContent = `${q.where} (${same.indexOf(q) + 1} of ${same.length})`;
   $("io").hidden = !q.test;
+  $("mine").hidden = q.test || !MINE[q.no];
+  $("mycode").innerHTML = color(MINE[q.no] || "");
   $("in").textContent = q.input || "";
   $("out").textContent = q.output || "";
   $("other").href = (q.test ? "#q" : "#s") + q.no;
