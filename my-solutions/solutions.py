@@ -21,3 +21,9 @@ def leap_year(n):
     if n<0:
         return "not a leap year"
     return (n%400 == 0) or (n%4 == 0 and n%100 != 0)
+
+
+# 5. Swap two numbers without a third variable
+def swap(a,b):
+    a,b = b,a
+    return a,b
