@@ -44,3 +44,13 @@ def sum_div_3_and_5(m, n):
         if (i%3 ==0) and (i%5==0):
             total = total + i
     return total
+
+
+# 9. Print 1 to 100 without a for loop
+def sum_1to100():
+    i=1
+    out=[]
+    while i <=100:
+        out.append(i)
+        i+=1
+    return out
