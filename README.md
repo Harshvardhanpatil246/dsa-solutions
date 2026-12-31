@@ -8,6 +8,7 @@ The page also has a **Coding test practice** section: the same questions as prog
 
 | Module | Lessons | Questions |
 |---|---|---|
+| [Short list (must do)](#short-list-must-do) | 1 | 37 |
 | [Module 1: Numbers](#module-1-numbers) | 7 | 65 |
 | [Module 2: Arrays](#module-2-arrays) | 3 | 30 |
 | [Module 3: Strings](#module-3-strings) | 3 | 29 |
@@ -16,6 +17,12 @@ The page also has a **Coding test practice** section: the same questions as prog
 | [Module 6: Matrix](#module-6-matrix) | 1 | 8 |
 | [Module 7: Recursion](#module-7-recursion) | 1 | 8 |
 | [Module 8: Pattern Printing](#module-8-pattern-printing) | 3 | 24 |
+
+## Short list (must do)
+
+The questions most likely to be asked, with fuller hints.
+
+[1. Even or odd](short-list/short-list.py#L7)<br>[2. Swap two numbers without a third variable](short-list/short-list.py#L13)<br>[3. Leap year](short-list/short-list.py#L22)<br>[4. Reverse a number](short-list/short-list.py#L28)<br>[5. Palindrome number](short-list/short-list.py#L38)<br>[6. Sum of digits, then repeat until one digit is left](short-list/short-list.py#L44)<br>[7. Armstrong number](short-list/short-list.py#L58)<br>[8. Prime number](short-list/short-list.py#L68)<br>[9. HCF and LCM](short-list/short-list.py#L81)<br>[10. Fibonacci: first N terms, and the Nth term by recursion](short-list/short-list.py#L91)<br>[11. Factorial: loop and recursion](short-list/short-list.py#L103)<br>[12. Decimal to binary, and back](short-list/short-list.py#L114)<br>[13. Star triangle](short-list/short-list.py#L132)<br>[14. Pascal's triangle](short-list/short-list.py#L138)<br>[15. Reverse a string](short-list/short-list.py#L153)<br>[16. Palindrome string](short-list/short-list.py#L162)<br>[17. Count vowels and consonants](short-list/short-list.py#L169)<br>[18. Count the words](short-list/short-list.py#L181)<br>[19. Count each character](short-list/short-list.py#L187)<br>[20. First character that does not repeat](short-list/short-list.py#L196)<br>[21. Remove duplicates: characters, then words](short-list/short-list.py#L206)<br>[22. Anagram](short-list/short-list.py#L223)<br>[23. Reverse the word order](short-list/short-list.py#L229)<br>[24. FizzBuzz](short-list/short-list.py#L237)<br>[25. Second largest in a list](short-list/short-list.py#L253)<br>[26. Two Sum](short-list/short-list.py#L266)<br>[27. Move all zeros to the end](short-list/short-list.py#L277)<br>[28. Missing number from 1 to N](short-list/short-list.py#L288)<br>[29. Maximum subarray sum (Kadane)](short-list/short-list.py#L294)<br>[30. Linear search and binary search](short-list/short-list.py#L304)<br>[31. Bubble sort](short-list/short-list.py#L325)<br>[32. Merge two sorted lists](short-list/short-list.py#L339)<br>[33. Frequency of each element](short-list/short-list.py#L353)<br>[34. Find the duplicate elements](short-list/short-list.py#L362)<br>[35. Balanced brackets](short-list/short-list.py#L373)<br>[36. Reverse a linked list](short-list/short-list.py#L387)<br>[37. Longest common prefix](short-list/short-list.py#L410)
 
 ## Module 1: Numbers
 

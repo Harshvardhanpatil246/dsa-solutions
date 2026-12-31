@@ -24,5 +24,10 @@ for (const [name, lessons] of MODULES) {
   });
   out.push(`| [${name}](#${slug(name)}) | ${lessons.length} | ${total} |`);
 }
+execFileSync("python", ["-I", "short-list/short-list.py"]);
+const short = fs.readFileSync("short-list/short-list.py", "utf8").split("\n");
+const links = short.map((l, i) => [l.match(/^# (\d+)\. (.+)/), i + 1]).filter(x => x[0]).map(([m, i]) => `[${m[1]}. ${m[2]}](short-list/short-list.py#L${i})`);
+out.splice(out.findIndex(l => l.startsWith("|---")) + 1, 0, `| [Short list (must do)](#short-list-must-do) | 1 | ${links.length} |`);
+detail.unshift("", "## Short list (must do)", "", "The questions most likely to be asked, with fuller hints.", "", links.join("<br>"));
 fs.writeFileSync("README.md", out.concat(detail).join("\n") + "\n");
 console.log("entries", seen.size, "- all lessons passed");
