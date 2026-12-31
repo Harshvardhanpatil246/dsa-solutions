@@ -54,3 +54,12 @@ def sum_1to100():
         out.append(i)
         i+=1
     return out
+
+
+# 10. Multiplication table in a list
+def table(n):
+    table = []
+    for i in range(1, 11):
+        mul = i * n
+        table.append(mul)
+    return table
