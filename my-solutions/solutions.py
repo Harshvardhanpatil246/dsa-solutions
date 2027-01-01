@@ -128,3 +128,18 @@ def palindrome(n):
     else:
         return False
 
+
+
+# 1006. Sum of digits, then repeat until one digit is left
+def sum_digits(n):
+    total = 0
+    while n>0:
+        last_digit = n%10
+        n = n // 10
+        total = total + last_digit
+    return total
+def check(n):
+    while n>9:
+        n = sum_digits(n)
+    return n
+
