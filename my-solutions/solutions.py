@@ -143,3 +143,41 @@ def check(n):
         n = sum_digits(n)
     return n
 
+
+
+
+# 1007. Armstrong number
+def armstrong(n):
+    original = n
+    square = len(str(n))
+    total = 0
+    while n>0:
+        num = n%10
+        total += (num ** square)
+        n = n // 10
+    return original==total
+
+# second way: loop over the digits as text
+def armstrongg(n):
+    k = len(str(n))
+    total=0
+    for i in str(n):
+        total += (int(i) ** k)
+    return n == total
+
+
+
+# 1009. HCF and LCM
+def hcf(a,b):
+    for i in range(1, min(a,b) + 1):
+        if a%i==0 and b%i==0:
+            hcf = i
+    return hcf
+
+def lcm(a,b):
+    lcm = max(a,b)
+    while True:
+        if lcm%a==0 and lcm%b==0:
+            break
+        lcm+=1
+    return lcm
