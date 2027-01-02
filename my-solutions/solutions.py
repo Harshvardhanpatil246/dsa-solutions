@@ -225,3 +225,22 @@ def recursion_fatorial(n):
     if n==0 or n==1:
         return 1
     return n * recursion_fatorial(n-1)
+
+
+
+# 1012. Decimal to binary, and back
+def decimal_to_binary(n):
+    if n==0:
+        return "0"
+    result = ""
+    while n>0:
+        reminder = n%2
+        result = str(reminder) + result
+        n = n//2
+    return result
+
+def binary_to_decimal(bits):
+    value = 0
+    for bit in bits:
+        value  = value * 2 + int(bit)
+    return value
