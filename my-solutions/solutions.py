@@ -209,3 +209,19 @@ def fib_loop(n):
 # 3) Nth term by recursion
 def fib(n):
     return n if n<2 else fib(n-1) + fib(n-2)
+
+
+
+# 1011. Factorial: loop and recursion
+# 1) loop
+def factorial(n):
+    result=1
+    for i in range(1, n+1):
+        result *= i
+    return result
+
+# 2) recursion
+def recursion_fatorial(n):
+    if n==0 or n==1:
+        return 1
+    return n * recursion_fatorial(n-1)
