@@ -181,3 +181,31 @@ def lcm(a,b):
             break
         lcm+=1
     return lcm
+
+
+
+# 1010. Fibonacci: first N terms, and the Nth term by recursion
+# 1) print the series
+def fibonachi(n):
+    a = 0
+    b = 1
+    for i in range(n):
+        print(a , end=" ")
+        next_sum = a+b
+        a=b
+        b=next_sum
+    return a
+
+# 2) Nth term with a loop
+def fib_loop(n):
+    a=0
+    b=1
+    for _ in range(n):
+        next_sum = a+b
+        a=b
+        b=next_sum
+    return a
+
+# 3) Nth term by recursion
+def fib(n):
+    return n if n<2 else fib(n-1) + fib(n-2)
