@@ -244,3 +244,12 @@ def binary_to_decimal(bits):
     for bit in bits:
         value  = value * 2 + int(bit)
     return value
+
+
+
+# 1013. Star triangle
+def triangle(n):
+    for space in range(1,n+1):
+        for star in range(0, space):
+            print("*", end="")
+        print()
